@@ -5,7 +5,7 @@ Certificate helpers shared by both validator and miner.
 from __future__ import annotations
 import json, datetime as dt
 from typing import ClassVar, Dict
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 import bittensor as bt
 
 _JSON_OPTS = dict(separators=(",", ":"), sort_keys=True)
@@ -98,7 +98,8 @@ class Certificate(BaseModel):
         return False
 
     # Pydantic extra validation
-    @validator("timestamp")
+    @field_validator("timestamp")
+    @classmethod
     def _parse_ts(cls, v: str) -> str:
         # Raises if malformed
         dt.datetime.fromisoformat(v)
