@@ -5,7 +5,7 @@ matplotlib
 numpy>=2.0.1,<2.1.0
 optuna==4.4.0
 pydantic==2.11.7
-pytest>=8.0.0
+pytest>=9.0.2
 qiskit==1.4.3
 qiskit-aer-gpu==0.15.1
 quimb>=1.11.0

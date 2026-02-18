@@ -4,12 +4,16 @@ from unittest import mock
 from qbittensor.validator.reward import ScoringManager
 
 
-@pytest.fixture(scope="session")
-def event_loop():
-    """Pytest runs async tests on its own loop."""
-    loop = asyncio.new_event_loop()
-    yield loop
-    loop.close()
+# NOTE: The session-scoped `event_loop` fixture override was removed in
+# pytest-asyncio 0.24+ (compatible with pytest 9). Per the new API, async
+# test scope is controlled via `asyncio_mode` in pytest.ini / pyproject.toml
+# or the `@pytest.mark.asyncio(loop_scope="session")` marker instead.
+# The custom override below is intentionally removed to avoid the
+# DeprecationWarning/error raised by pytest 9 + pytest-asyncio 0.24+.
+#
+# If session-scoped async fixtures are required, add to pytest.ini:
+#   [pytest]
+#   asyncio_mode = auto
 
 
 @pytest.fixture
